@@ -1,6 +1,8 @@
 # Cinnamon Lunar Calendar —— 支持农历、中国节日和二十四节气的日历小工具
 
-Cinnamon 自带日历 `calendar@cinnamon.org` 的 **fork 增强版**：弹出日历里每个日期下方显示
+Cinnamon 自带日历
+[`calendar@cinnamon.org`](https://github.com/linuxmint/cinnamon/tree/master/files/usr/share/cinnamon/applets/calendar%40cinnamon.org)
+的 **fork 增强版**：弹出日历里每个日期下方显示
 **农历**，**春节 / 中秋 / 端午 / 除夕** 等中国节日红色高亮，**二十四节气**青绿色高亮；
 面板上照常显示时间，悬浮提示附带"农历丙午马年 七月廿九 · 白露"这样的完整信息。
 
@@ -100,9 +102,13 @@ cd cinnamon-lunar-calendar
 
 ## 四、实现说明
 
-**与原版的差异**：`applet.js` / `calendar.js` / `settings-schema.json` 在原版基础上做了
-最小侵入修改；`eventView.js`（日程事件）原样保留。原版的"显示事件、周数、自定义时间
-格式、快捷键"等功能全部可用。
+**与原版的差异**：fork 基线为
+[Cinnamon 6.6.9](https://github.com/linuxmint/cinnamon/tree/6.6.9/files/usr/share/cinnamon/applets/calendar%40cinnamon.org)
+的 `calendar@cinnamon.org`（上游最新代码见
+[master](https://github.com/linuxmint/cinnamon/tree/master/files/usr/share/cinnamon/applets/calendar%40cinnamon.org)）。
+`applet.js` / `calendar.js` / `settings-schema.json` 在原版基础上做了
+最小侵入修改；`eventView.js`（日程事件）与原版逐字节一致。原版的"显示事件、周数、自定义时间
+格式、快捷键"等功能全部可用，跟进上游更新时以 6.6.9 为基准做 diff 即可。
 
 **农历算法**（`lunar-core.js`）：经典的位表压缩方案。每个农历年一个整数：低 4 位是闰月
 月份，其余位按月序标记每月 30/29 天。运行时以 1900-01-31（庚子年正月初一）为基准做
@@ -160,8 +166,9 @@ node tools/gen-data.js
 
 GPL-2.0-or-later（见根目录 LICENSE）。
 
-- `applet.js` / `calendar.js` / `eventView.js` fork 自
-  [Cinnamon](https://github.com/linuxmint/cinnamon) 的 `calendar@cinnamon.org`（GPL-2.0-or-later）；
+- `applet.js` / `calendar.js` / `eventView.js` fork 自 Cinnamon 官方内置的
+  [`calendar@cinnamon.org`](https://github.com/linuxmint/cinnamon/tree/6.6.9/files/usr/share/cinnamon/applets/calendar%40cinnamon.org)
+  （**v6.6.9** 基线，GPL-2.0-or-later）；
 - `lunar-data.js` 数据表由 [lunar-javascript](https://github.com/6tail/lunar-javascript)
   （MIT License）生成，生成脚本随仓库发布。
 

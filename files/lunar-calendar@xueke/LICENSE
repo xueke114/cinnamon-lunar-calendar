@@ -3,7 +3,8 @@ lunar-calendar@xueke
 Cinnamon 日历小程序（applet）的中文增强 fork：
 在原版 calendar@cinnamon.org 基础上增加农历、中国节日与二十四节气显示。
 
-原版代码来自 Cinnamon 项目（https://github.com/linuxmint/cinnamon），
+原版代码来自 Cinnamon 项目内置小程序 calendar@cinnamon.org（v6.6.9 基线，
+https://github.com/linuxmint/cinnamon/tree/6.6.9/files/usr/share/cinnamon/applets/calendar%40cinnamon.org），
 遵循 GNU General Public License（第 2 版或更高）。本 fork 因此同样以
 GPL-2.0-or-later 发布，仓库根目录的 LICENSE 文件为完整许可证文本。
 
