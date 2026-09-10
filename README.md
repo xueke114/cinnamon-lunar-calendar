@@ -4,18 +4,10 @@ Cinnamon 自带日历 `calendar@cinnamon.org` 的 **fork 增强版**：弹出日
 **农历**，**春节 / 中秋 / 端午 / 除夕** 等中国节日红色高亮，**二十四节气**青绿色高亮；
 面板上照常显示时间，悬浮提示附带"农历丙午马年 七月廿九 · 白露"这样的完整信息。
 
-```
- ┌──────────────────────────────┬─────────────────┐
- │  星期四                      │  ◀  九月  ▶     │
- │  2026年9月10日               │  ◀  2026   ▶    │
- │  七月廿九 · 教师节           │  一 二 三 四 五 六 日 │
- │                              │  ...            │
- │                              │  6   7 [白露]   │ ← 节气（青色）
- │                              │  ...            │
- │                              │ 23 [秋分] 24 十四│
- │                              │ 25 [中秋节]     │ ← 节日（红色）
- └──────────────────────────────┴─────────────────┘
-```
+<p align="center">
+  <img src="screenshots/calendar-popup.png" alt="弹出日历：日期下方显示农历，节日红色高亮，节气青绿色高亮" width="720"><br>
+  <sub>弹出日历：日期下方显示农历，节日（教师节 / 中秋节 / 国庆节）红色高亮，节气（白露 / 秋分 / 寒露）青绿色高亮</sub>
+</p>
 
 数据范围 **1900 – 2100 年**，农历表与节气表全部经过权威历源**逐日全量比对**（73,412 天
 0 差异，见「实现说明」）。
@@ -33,7 +25,17 @@ Cinnamon 自带日历 `calendar@cinnamon.org` 的 **fork 增强版**：弹出日
 
 格子文字优先级：**节日 > 节气 > 农历日**。完整信息看弹窗头部与鼠标悬浮提示。
 
+<p align="center">
+  <img src="screenshots/panel-tooltip.png" alt="面板时间悬浮提示附带完整农历信息" width="720"><br>
+  <sub>面板时间悬浮提示：附带"农历丙午马年 七月廿九 · 教师节"这样的完整信息</sub>
+</p>
+
 设置入口：右键面板图标 → 配置；所有开关即时生效。
+
+<p align="center">
+  <img src="screenshots/settings.png" alt="设置界面：农历 / Lunar calendar 四项开关" width="720"><br>
+  <sub>设置界面：农历四项开关与原版设置并列，改动即时生效</sub>
+</p>
 
 ## 二、项目结构
 
@@ -42,6 +44,10 @@ cinnamon-lunar-calendar/
 ├── README.md
 ├── LICENSE                            # GPL-2.0 完整文本（fork 自 Cinnamon，须继承 GPL）
 ├── install.sh                         # 安装 / 卸载 / 重启 Cinnamon / 替换原版日历
+├── screenshots/                       # README 演示截图
+│   ├── calendar-popup.png             # 弹出日历（农历 / 节日 / 节气）
+│   ├── panel-tooltip.png              # 面板时间悬浮提示
+│   └── settings.png                   # 设置界面（农历四项开关）
 ├── files/
 │   └── lunar-calendar@xueke/         # 小工具本体（Cinnamon Spices 约定目录结构）
 │       ├── metadata.json              # UUID、名称
