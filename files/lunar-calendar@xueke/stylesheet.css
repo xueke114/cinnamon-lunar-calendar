@@ -1,0 +1,26 @@
+/* 农历日历小组件样式 */
+
+/* 弹窗头部：今日农历行 */
+.calendar-today-lunar-label {
+    font-size: 9pt;
+    opacity: 0.85;
+}
+
+/* 日历格：农历子行 */
+.calendar-lunar-sub {
+    font-size: 7.5pt;
+    opacity: 0.75;
+}
+
+/* 节日（红色） */
+.calendar-lunar-festival {
+    color: #ef5350;
+    opacity: 1.0;
+    font-weight: bold;
+}
+
+/* 节气（青绿色） */
+.calendar-lunar-term {
+    color: #26a69a;
+    opacity: 1.0;
+}

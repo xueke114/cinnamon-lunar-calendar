@@ -1,0 +1,7 @@
+{
+ "uuid": "lunar-calendar@xueke",
+ "name": "Calendar (Lunar 中文日历)",
+ "description": "Cinnamon calendar with Chinese lunar dates, festivals and solar terms / 支持农历、中国节日和二十四节气的日历（fork 自 calendar@cinnamon.org，GPL）",
+ "icon": "gnome-calendar",
+ "max-instances": -1
+}
