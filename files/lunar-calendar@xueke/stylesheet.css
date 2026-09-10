@@ -1,26 +1,34 @@
 /* 农历日历小组件样式 */
+/* 注意：Cinnamon 的 St 主题引擎不支持 opacity 属性（声明会被静默忽略），
+   需要调淡时请直接使用 rgba() 颜色。 */
 
 /* 弹窗头部：今日农历行 */
 .calendar-today-lunar-label {
     font-size: 9pt;
-    opacity: 0.85;
 }
 
 /* 日历格：农历子行 */
 .calendar-lunar-sub {
     font-size: 7.5pt;
-    opacity: 0.75;
 }
 
 /* 节日（红色） */
 .calendar-lunar-festival {
     color: #ef5350;
-    opacity: 1.0;
     font-weight: bold;
 }
 
 /* 节气（青绿色） */
 .calendar-lunar-term {
     color: #26a69a;
-    opacity: 1.0;
+}
+
+/* 非当前月日期：节日 / 节气随整格一起变暗。主题对 other-month 的变灰
+   只改文字颜色，会被上面的显式颜色覆盖，这里用半透明色补回层次感。 */
+.calendar-other-month-day .calendar-lunar-festival {
+    color: rgba(239, 83, 80, 0.45);
+}
+
+.calendar-other-month-day .calendar-lunar-term {
+    color: rgba(38, 166, 154, 0.45);
 }
