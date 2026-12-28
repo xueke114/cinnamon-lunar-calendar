@@ -73,7 +73,7 @@ cinnamon-lunar-calendar/
 ## 三、安装
 
 ```bash
-git clone git@gitee.com:zheng-xueke/cinnamon-lunar-calendar.git
+git clone https://github.com/xueke114/cinnamon-lunar-calendar.git
 cd cinnamon-lunar-calendar
 ./install.sh install
 ```
