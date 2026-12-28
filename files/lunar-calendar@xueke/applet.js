@@ -267,6 +267,35 @@ class CinnamonCalendarApplet extends Applet.TextApplet {
         this.event_list.actor.visible = this.events_manager.is_active();
     }
 
+    _getLunarDisplay(date) {
+        let result = { headerText: "", tooltipText: "", panelExtra: "" };
+        let info = Lunar.getDayInfo(date, { showLunar: true, showFestivals: true, showTerms: true });
+        if (!info.lunar) {
+            return result;
+        }
+
+        let l = info.lunar;
+        let lunarBase = l.monthCn + l.dayCn;
+        let extras = [];
+        if (this.show_festivals !== false) {
+            extras = extras.concat(info.festivals);
+        }
+        if (this.show_terms !== false && info.term && info.festivals.indexOf("清明节") === -1) {
+            extras.push(info.term);
+        }
+
+        let suffix = extras.length ? " · " + extras.join(" · ") : "";
+        result.headerText = lunarBase + suffix;
+        result.tooltipText = "农历" + l.yearCn + " " + l.zodiac + "年 " + lunarBase + suffix;
+
+        // 面板标签附加农历（使用自定义格式时不追加）
+        if (this.show_panel_lunar && !this.use_custom_format) {
+            result.panelExtra = " " + (extras.length ? extras[0] : lunarBase);
+        }
+
+        return result;
+    }
+
     _updateClockAndDate() {
         let label_string = this.clock.get_clock();
 
@@ -277,32 +306,12 @@ class CinnamonCalendarApplet extends Applet.TextApplet {
             label_string = this.clock.get_clock_for_format(this.custom_format);
         }
 
-        // 农历 / 节气 / 节日信息
-        let lunarTooltip = "";
-        let lunarHeaderText = "";
-        let lunarPanelExtra = "";
-        let todayInfo = Lunar.getDayInfo(new Date(), { showLunar: true, showFestivals: true, showTerms: true });
-        if (todayInfo.lunar) {
-            let l = todayInfo.lunar;
-            let lunarBase = l.monthCn + l.dayCn;
-            let extras = [];
-            if (this.show_festivals !== false) {
-                extras = extras.concat(todayInfo.festivals);
-            }
-            if (this.show_terms !== false && todayInfo.term && todayInfo.festivals.indexOf("清明节") === -1) {
-                extras.push(todayInfo.term);
-            }
-            lunarHeaderText = lunarBase + (extras.length ? " · " + extras.join(" · ") : "");
-            lunarTooltip = "农历" + l.yearCn + " " + l.zodiac + "年 " + lunarBase +
-                (extras.length ? " · " + extras.join(" · ") : "");
+        // 面板标签与提示始终展示今天；弹窗头部跟随日历选中日期
+        let selectedDate = this._calendar.getSelectedDate();
+        let todayLunar = this._getLunarDisplay(new Date());
+        let selectedLunar = this._getLunarDisplay(selectedDate);
 
-            // 面板标签附加农历（使用自定义格式时不追加）
-            if (this.show_panel_lunar && !this.use_custom_format) {
-                lunarPanelExtra = " " + (extras.length ? extras[0] : lunarBase);
-            }
-        }
-
-        label_string += lunarPanelExtra;
+        label_string += todayLunar.panelExtra;
 
         this.go_home_button.reactive = !this._calendar.todaySelected();
         if (this._calendar.todaySelected()) {
@@ -324,16 +333,16 @@ class CinnamonCalendarApplet extends Applet.TextApplet {
             }
         }
 
-        let dateFormattedShort = this.clock.get_clock_for_format(DATE_FORMAT_SHORT).capitalize();
-        let dayFormatted = this.clock.get_clock_for_format(DAY_FORMAT).capitalize();
+        let dateFormattedShort = selectedDate.toLocaleFormat(DATE_FORMAT_SHORT).capitalize();
+        let dayFormatted = selectedDate.toLocaleFormat(DAY_FORMAT).capitalize();
 
         this._day.set_text(dayFormatted);
         this._date.set_text(dateFormattedShort);
-        this._lunar.set_text(lunarHeaderText);
+        this._lunar.set_text(selectedLunar.headerText);
 
-        this.set_applet_tooltip(dateFormattedTooltip + (lunarTooltip ? "\n" + lunarTooltip : ""));
+        this.set_applet_tooltip(dateFormattedTooltip + (todayLunar.tooltipText ? "\n" + todayLunar.tooltipText : ""));
 
-        this.events_manager.select_date(this._calendar.getSelectedDate());
+        this.events_manager.select_date(selectedDate);
     }
 
     on_applet_added_to_panel() {
