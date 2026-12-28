@@ -433,6 +433,7 @@ class Calendar {
         let vBox = new St.BoxLayout({
             vertical: true,
             x_align: Clutter.ActorAlign.CENTER,
+            y_align: Clutter.ActorAlign.CENTER,
             style_class: 'calendar-day-inner'
         });
 

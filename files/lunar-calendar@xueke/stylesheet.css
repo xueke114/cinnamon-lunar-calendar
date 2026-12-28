@@ -1,10 +1,62 @@
 /* 农历日历小组件样式 */
 /* 注意：Cinnamon 的 St 主题引擎不支持 opacity 属性（声明会被静默忽略），
    需要调淡时请直接使用 rgba() 颜色。 */
+/* 注意：applet 样式表的优先级低于系统主题，要覆盖主题已有的属性
+   （日历格尺寸、网格间距、事件点位置等），必须使用更具体的选择器，
+   例如 .calendar .calendar-day-base，而不是裸类名。 */
 
-/* 弹窗头部：今日农历行 */
+/* 弹窗两栏之间留出间隙，避免事件面板与日历列贴在一起 */
+.calendar-main-box {
+    spacing: 0.5em;
+}
+
+/* 日历网格：行列之间留白，避免农历小字与相邻格贴在一起；
+   margin-top 统一收紧顶部导航与表头之间的间距 */
+.calendar-main-box .calendar {
+    spacing-rows: 2px;
+    spacing-columns: 4px;
+    margin-top: 0.4em;
+}
+
+/* 日期格：按“日期 + 农历”两行内容给足宽高，
+   让 today / selected / hover 的背景完整包住整格，不再只裹住数字行 */
+.calendar .calendar-day-base {
+    width: 2.6em;
+    height: 3em;
+    padding: 0.15em 0.1em;
+}
+
+/* 星期表头同样带 calendar-day-base，单独覆盖尺寸与上边距，
+   避免跟着日期格一起变高 */
+.calendar .calendar-day-heading {
+    width: 2.6em;
+    height: 1.8em;
+    padding: 0.2em 0.1em;
+    margin-top: 0.6em;
+}
+
+/* 周数列也带 calendar-day-base，这里只覆盖日期格带来的尺寸，
+   字号、上边距与垂直对齐仍沿用主题 */
+.calendar .calendar-week-number {
+    width: 2em;
+    height: 1.8em;
+    padding: 0;
+}
+
+/* 日期数字与农历两行之间留一点间距 */
+.calendar-day-inner {
+    spacing: 1px;
+}
+
+/* 事件点下移到农历行下方，仍落在日期格底部内 */
+.calendar .calendar-day-event-dot-box {
+    margin-top: 2.7em;
+}
+
+/* 弹窗头部：今日农历行与日期拉开距离 */
 .calendar-today-lunar-label {
     font-size: 9pt;
+    margin-top: 0.25em;
 }
 
 /* 日历格：农历子行 */
